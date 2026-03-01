@@ -1,0 +1,69 @@
+
+1. Muốn khởi tạo 1 project playwright
+
+📍 Muốn tạo ở ổ D thì làm sao?
+cd ... là ra thư mục cha
+open . là mở thư mục hiện tại
+
+Trước tiên phải chuyển ổ:
+
+D:
+Cách 1: Thủ công
+Rồi chuyển vào thư mục mong muốn:
+
+cd D:\Automation
+
+Sau đó mới:
+
+mkdir my-playwright-project ( tạo 1 thư mục tên như thế này)
+
+# Khởi tạo Playwright (sẽ tự tạo package.json) 
+npm init playwright@latest 
+
+Cách 2: Vừa tạo thư mục mới + vừa khởi tạo project playwright
+npm init playwright@latest my-playwright-project
+
+Lưu ý; khi hỏi có muốn cài github action không thì chọn No, vì chưa dùng đến, khi nào push lên đỡ tốn thời gian
+2. Muốn nâng cấp version
+npx playwright --version 
+Hoặc xem trong package.json : 
+{ 
+ "devDependencies": { 
+ "@playwright/test": "^1.48.0" 
+ } 
+} 
+
+# Nâng cấp lên version mới nhất 
+npm install -D @playwright/test@latest 
+Nâng cấp lên version cụ thể: 
+Bước 1: Sửa file package.json 
+Bước 2: Chạy lại lệnh npm install để cài đặt 
+
+3. Nâng cấp browser
+Sau mỗi lần nâng cấp version (Or package.json) thì cần nâng cấp browser để đồng bộ
+npx playwright install 
+Cài một browser cụ thể:
+npx playwright install chromium 
+npx playwright install firefox 
+npx playwright install webkit 
+
+Lưu ý: Browser binaries của Playwright được quản lý riêng, không liên quan đến browser cài sẵn trên máy. Mỗi version Playwright yêu cầu browser binary tương ứng — bỏ qua bước này sẽ gây lỗi khi chạy test. 
+
+4. Quy trình nâng cấp hoàn chỉnh 
+# Bước 1: Nâng cấp package 
+npm install -D @playwright/test@latest 
+# Bước 2: Cài lại browsers 
+npx playwright install 
+# Bước 3: Kiểm tra version sau nâng cấp 
+npx playwright --version 
+# Bước 4: Chạy lại test để đảm bảo không có breaking change npx playwright test 
+
+5. Xử lý breaking change 
+Trước khi nâng cấp lên Major version mới, nên: 
+1. Đọc Release Notes để nắm breaking changes 
+2. Nâng cấp trên branch riêng, không làm trực tiếp trên main 
+3. Chạy toàn bộ test suite sau khi nâng cấp để phát hiện lỗi sớm 
+
+
+
+
